@@ -5,7 +5,7 @@ Feel free to email me at ahmed.moselhi@mail.utoronto.ca
 
 # Journal
 
-1. Setting up my Wiki
+1. [Setting up my Wiki](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/Setting-up-my-Wiki_
 
 # License
 This work is licensed under a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
