@@ -1,0 +1,1 @@
+I added made my in Wiki my repository with some personal information about me. Went through the Bioinfo prep book.
