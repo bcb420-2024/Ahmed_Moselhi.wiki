@@ -7,7 +7,7 @@ Feel free to email me at ahmed.moselhi@mail.utoronto.ca
 
 1. Setting up my Wiki
 
-## License
+# License
 This work is licensed under a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
  
