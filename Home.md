@@ -1,0 +1,13 @@
+# About
+My name is Ahmed, I'm a 4th year Immunology and Neuroscience double major. I'm currently working with the [Li Lab](https://lab.research.sickkids.ca/li/) @ SickKids to study gene perturbations in late neural precursors. These cells are at the centre of what differentiates human brains from other species. I don't have formal training in bioinformatics but I've picked up some R and Python throughout my lab work, so I'm really excited to solidify these skills in this class.
+
+Feel free to email me at ahmed.moselhi@mail.utoronto.ca
+
+# Journal
+
+1. Setting up my Wiki
+
+## License
+This work is licensed under a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+ 
