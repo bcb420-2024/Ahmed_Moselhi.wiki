@@ -5,8 +5,8 @@ Feel free to email me at ahmed.moselhi@mail.utoronto.ca
 
 # Journal
 
-1. [Setting up my Wiki & Docker](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/Setting-up-my-Wiki)
-2. [New Docker Image and Fold change Homework](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/New-Docker-Image-and-Fold-change-Homework)
+1. [1-Setting up my Wiki & Docker](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/Setting-up-my-Wiki)
+2. [2-New Docker Image and Fold change Homework](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/New-Docker-Image-and-Fold-change-Homework)
 
 
 # License
