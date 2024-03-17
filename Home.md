@@ -7,6 +7,7 @@ Feel free to email me at ahmed.moselhi@mail.utoronto.ca
 
 1. [1-Setting up my Wiki & Docker](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/Setting-up-my-Wiki)
 2. [2-New Docker Image and Fold change Homework](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/New-Docker-Image-and-Fold-change-Homework)
+3. [3-Dataset Selection](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/3%E2%80%90Dataset-Selection)
 
 
 # License
