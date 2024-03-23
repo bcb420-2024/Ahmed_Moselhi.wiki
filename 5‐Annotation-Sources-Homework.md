@@ -5,9 +5,7 @@ Find annotation source and answer relevant questions on Quercus.
 **Estimated:** 45 minutes       
 **Actual:** 80 minutes
 
-# WikiPathways
-
-## 
+# WikiPathways 
 
 1. What sort of data is it? What sort of information does it offer us?   
 WikiPathways provides an annotation source and database of biological pathways. It integrates data on genes, drugs, and pathways, allowing for multidimensional exploration of biological processes beyond standard gene ontology. The content covers a wide range of biological information, including gene products, metabolites, and interactions across various pathways. One important aspect of WikiPathways is it's open and collaborative nature, enabling access and edits from a variety of trusted sources, to ensure data remains up to date. 
