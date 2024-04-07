@@ -64,62 +64,6 @@ With my initial data upload working, I could start playing around in enrichment 
 Here is an example of the busy enrichment map 
 <img width="825" alt="Screenshot 2024-04-07 at 12 30 14 AM" src="https://github.com/bcb420-2024/Ahmed_Moselhi/assets/47895966/a66afa86-81ae-4366-ae3b-28baf63897a3">
 
+Other options I tried included a group analysis where all protocols were merged on the same map. This allows me to use different colours to separate them. However, it was a tradeoff between the colours for the samples and the up regulation and down regulation colours.
 
-## Statistics
-I used BH correction throughout the assignment and relied on a stringent cutoff for my DEGs of FDR <0.01. This is because there is a huge set of DEGs between hESCs and organoids and I was getting almost 10,000 DEGs in some cases.
-
-## Repetitive Volcano plots
-Because of my 4 protocols in comparison to the control. I had to repeat a lot of code to regenerate plots and outputs. As such, I put a lot of effort into writing up functions that could produce figures for me quickly. For example
-
-```
-create_volcano_plot <- function(data,title) {
-  data$direction <- with(data, ifelse(logFC > 1 & FDR < 0.01, "Upregulated",
-                                      ifelse(logFC < -1 & FDR < 0.01, "Downregulated", "None")))
-  top_genes <- data %>%
-    arrange(FDR, abs(logFC)) %>%
-    slice_head(n= 5, by = direction)
-  
-  ggplot(data, aes(x = logFC, y = -log10(FDR), color = direction)) +  
-    geom_point(alpha = 0.5) + 
-    theme_linedraw()+
-    labs(title = paste(title, "DEGs"), x = "Log Fold Change", y = "-log10(FDR)") +
-    scale_color_manual(values = c("Upregulated" = "darkred", "Downregulated" = "darkblue", "None" = "darkgrey"))+
-    theme(legend.title = element_blank())+
-    geom_vline(xintercept = c(-1,1), linetype = "longdash", color = "black", linewidth = .4) +
-    geom_hline(yintercept = -log10(0.01), linetype = "longdash", color = "black", linewidth = .4)+
-    geom_text_repel(data = top_genes, aes(label = rownames(top_genes)), size = 3, nudge_y = 5) 
-
-}
-
-```
-
-## Gene sets 
-As discussed, after doing the DEG for all protocols compared to the control, I needed to compare inter-protocol DEGs. I had thousands of DEGs even after stringent FDR and logFC cutoffs. So I initially combined them using the ```union()``` function, to get a master list of the top combined DEGs. This list essentially could be viewed as an average hESC vs multi-protocol neural organoid gene set. Then I used the ```setdiff()``` function to get unique DEGs for all the protocols. This left me with a few hundred significant DEGs.
-
-## Venn Diagram
-I found that a venn diagram was a really nice way to represent this, so I used it as a visual. Here, I ran into some trouble with suppressing the logging output of the venn diagram package. This left quite an ugly logging output, however, I think the venn diagram is quite a usual visual so I kept it. In the future I will switch to an alternate venn diagarm function.
-
-## Heatmaps
-Making the heatmops was straightforward. I chose to make two, one with my top combined list of DEGs and another with a combined list of the unique DEGs. This would help better highlight the differences in the expression between the protocols and slightly improved clustering.
-
-# Threshold over-representation analysis
-
-## Thresholding
-I used the same logFC cut offs I used to obtain my top genes for the thresholding. However, I changed the FDR cut off to FDR < 0.05 since I know that gene ontology searches can require quite a few genes to get good statistical significance. I then made two sets of lists, combined all upregulated and all downregulated lists, as well as protocol specific upregulated and downregulated lists. After confirming that running gProfiler alone vs together did not affect results I proceeded.
-
-## Gene ontology for all organoids
-The results here were self explanatory. There was a significnat upregulation of pathways related to neural organoid formation, neurogenesis, synaptic formation etc. This made sense since we were comparing a differentiation process.
-
-## Gene ontology between protocols
-To assess inter-protocol differences, I applied the same strategies used in the DE analysis. I used only the unique set of genes to run the gProfiler query for each protocol. Unfortunately, because it had the most unique DEGs, the dual protocol tended to dominate the output and had all the neurogenesis related pathways. So I shifted strategies slightly.
-
-I instead, ran the gProfiler query for each individuals protocols own top gene hit list. This gave me protocol specific pathways. I then used the same ```setdiff()``` approach to identify pathways unique to each protocol. Here I was able to discern some pretty interesting insights.
-
-# Interpretation
-I think the results of the preliminary ORA were quite interesting. It seems like the protocols segment into either guided (triple and dual) vs highly unguided (WNT and IF). This emerges in both the heatmap variability as well as the gprofiler results. The highly guided protocols are enriched for neural specification pathways, with the triple-i seemingly denoting a more differentiated/developmentally advanced stage of neural organoids. This corresponds to the hypothesis that the triple-i protocol is more effective as cortical specification, which the paper claims. The dual SMAD-i appeared to maintain a more neural precursor/stem like state, which was shown in literature through the selection of notch-high organoids. The unguided protocols had much more varying set of pathways related to general development as opposed to strictly neurodevelopment. 
-
-
-  
-
-
-
+<img width="805" alt="Screenshot 2024-04-07 at 12 36 52 AM" src="https://github.com/bcb420-2024/Ahmed_Moselhi/assets/47895966/86333c60-7009-4d3f-a1de-732519a48f85">
