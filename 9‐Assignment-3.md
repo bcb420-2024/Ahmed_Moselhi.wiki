@@ -14,12 +14,13 @@ I went back into my assignment 2 and created 4 RDS files for my differential exp
 ## Ranking 
 To rank my differential expression files, I used the equation provided in the tutorial as follows:
 
-``` Rank <- sign(working_df$logFC) * -log10(working_df$PValue)``
+``` Rank <- sign(working_df$logFC) * -log10(working_df$PValue)```
 
 However, because I had 4 protocols, it would be tedious to repeat lines of code over and over again. So instead, I create a for loop which would create all the ranked files for me, starting with a list of my inputs.
 
 
-```for (i in names(protocols)) {
+```
+for (i in names(protocols)) {
   ## Extract the current data frame
   working_df <- protocols[[i]]
   
@@ -39,7 +40,8 @@ However, because I had 4 protocols, it would be tedious to repeat lines of code 
   
   rm(working_df, rank_df, rank_stats, i)
 
-}```
+}
+```
 
 # Non-thresholded GSEA analysis
 ## Run GSEA
@@ -50,7 +52,8 @@ Given that I was more familiar with R packages, I proceeded with fgsea. In doing
 ### fgsea output format
 Unfortunately, fgsea does not output identical formats to command line GSEA. I had to use a function provided by professor Isserlin to make sure that my table was in the same format. The function:
 
-```format_fgsea_results<- function(current_fgsea_results, current_ranks ){
+```
+format_fgsea_results<- function(current_fgsea_results, current_ranks ){
     #calculate the rank at max
     #fgsea returns the leading edge.  Just need to extract the highest rank from 
     ## set to get the rank at max
@@ -73,18 +76,21 @@ Unfortunately, fgsea does not output identical formats to command line GSEA. I h
       c("NAME","description","GSdetails","SIZE","ES","NES","pval","padj","FWER","Rank at Max","leading edge genes")
    return(gsea_results)
       
-}```
+}
+```
 
 ## Assess GSEA results
 I had to decide on the best way to view my GSEA results. Now given that I had 4 protocols, I believe it made more sense to show data in a tabular format, so I proceeded to make summary tables for my statistics and my GSEA results for every protocol.
 
 However, like assignment 2, I thought it would be interesting to isolate pathways which were unique to every protocol so that I could assess protocol to protocol differences. I used R set operations and common operators to make that exclusion. Example below:
 
-``` unique_dual_names_pos = setdiff(dual_gsea_pos$NAME,
+``` 
+unique_dual_names_pos = setdiff(dual_gsea_pos$NAME,
                       union(triple_gsea_pos$NAME,
                             union(IF_gsea_pos$NAME,
                                   all_gsea_pos$NAME)))
-unique_dual_pos <- dual_gsea_pos[dual_gsea_pos$NAME %in% unique_dual_names_pos, ] ```
+unique_dual_pos <- dual_gsea_pos[dual_gsea_pos$NAME %in% unique_dual_names_pos, ] 
+```
 
 ## Compare to thresholded GO
 
@@ -122,7 +128,8 @@ for (app in to_install) {
   } else {
     cat(app, "is already installed.\n")
   }
-}```
+}
+```
 
 ## Cytoscape GUI
 Because the automation was throwing a lot of errors. I decided I would try to implement things through the gui first to get a sense of what I was doing wrong. I downloaded all my files, then using the tutorial mesenchymal vs immunoreactive files, I switched in my files slowly one by one to try and isolate out the files at fault. The gmt file was good and posed no issues.
