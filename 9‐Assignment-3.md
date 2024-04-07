@@ -67,3 +67,8 @@ Here is an example of the busy enrichment map
 Other options I tried included a group analysis where all protocols were merged on the same map. This allows me to use different colours to separate them. However, it was a tradeoff between the colours for the samples and the up regulation and down regulation colours.
 
 <img width="805" alt="Screenshot 2024-04-07 at 12 36 52 AM" src="https://github.com/bcb420-2024/Ahmed_Moselhi/assets/47895966/86333c60-7009-4d3f-a1de-732519a48f85">
+
+I settled on using the unique maps for every protocol since they gave well sized and reasonably presentable maps. Given the focus of the paper is on the triple inhibition protocol. I chose to only focus on it alongside the other new dual inhibition protocol.
+
+# Post Analysis
+For my post analysis I was really interested in using the transcription factor (TF) signature set to find links to my triple inhibition and dual inhibition maps. The goal was to see if there was potential any differentiating TFs which maybe drove one protocol or the other. I did a large scale screen of those TFs and although there was many hits across both protocols. Few were strong and there was no discernible pattern across them. Therefore, I chose to focus on a select few which I saw have had links to neurodevelopment and neurodevelopmental disorders.
