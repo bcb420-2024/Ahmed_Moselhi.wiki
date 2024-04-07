@@ -41,11 +41,11 @@ However, like assignment 2, I thought it would be interesting to isolate pathway
 
 ## Compare to thresholded GO
 
-I loaded in my thresholded GO results and made a comparison between the top 15 unique terms for every protocol in thresholded and non-thresholded analysis. Unfortunately, there seemed to be little obvious overlap between the results. In fact, the non-thresholded analysis seemed to give me a lot of genes which I did not expect to see. This is because they were either tied to intracellular processes or linked to a completely different tissue than the brain.
+I loaded in my thresholded GO results and made a comparison between the top 15 unique terms for every protocol in thresholded and non-thresholded analysis. Unfortunately, there seemed to be little obvious overlap between the results. In fact, the non-thresholded analysis seemed to give me a lot of genes which I did not expect to see. This is because they were either tied to intracellular processes or linked to a completely different tissue than the brain. Responses to the prompts are in the R notebook.
 
-# Differential Expression Analysis
-## GLM comparison direction
-The main decision during this analysis was what to use as my main comparison axis. I knew that I wanted to assess inter-protocol differences, and that the existence of the control was just a formality. Getting differentially expressed genes (DEGs) which showed a shift from a stem cell to a neural organoid was not particularly insightful. However, I also recognized that doing a pairwise comparison with my GLM would both be tedious and **not yield global insights**. I would be able to tell the DEGs between, lets say, the WNT and Dual protocols, but wouldn't be able to put that in context of the other protocols. Instead I relied on a trick which I learnt from my work analyzing gene essentiality.
+# Cytoscape Visualization
+## Automation attempt
+This was one of the longest steps, I had a lot of trouble getting Cytoscape to work remotely first. Once it did, I experience several 
 
 This involves comparing all your conditions to baseline to extract the differential expression compared to the control hESCs. Most of those top genes would likely be the same (neurogenesis etc) for all the protocols (and they were). However, by running a subsequent step where I overlapped the DEGs identified the "core" organoid genes, I could extract unique DEGs for every condition. This would be the main axis by which I could asses inter-protocol differences.
 
