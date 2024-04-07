@@ -52,13 +52,18 @@ This was one of the longest steps, I had a lot of trouble getting Cytoscape to w
 ## Cytoscape GUI
 Because the automation was throwing a lot of errors. I decided I would try to implement things through the gui first to get a sense of what I was doing wrong. I downloaded all my files, then using the tutorial mesenchymal vs immunoreactive files, I switched in my files slowly one by one to try and isolate out the files at fault. The gmt file was good and posed no issues.
 
-## positive and negative files
+### Positive and negative files
 Because I wasn't initially aware of the difference between GSEA format and fgsea format, and my need to reformat. I ran into a lot of issues, with both my positive and negative files. My best guess is that Cytoscape was expecting fields which it didn't see and threw me an error.
 
-## rank file
+## Rank file
 I also struggled quite a bit making sure I could download all my files in the correct format. I was getting a lot of errors saying there was no match between my ranks and gene sets. I tried ```write.table```,```write.csv``` and even ```save```, to no avail. Until I eventually checked my file in text editor and realized there was an automatic quotation added around every gene ID. So I used the ``` test``` parameter on ```write.table```. This resolved the issues and the GUI started working.
 
-This involves comparing all your conditions to baseline to extract the differential expression compared to the control hESCs. Most of those top genes would likely be the same (neurogenesis etc) for all the protocols (and they were). However, by running a subsequent step where I overlapped the DEGs identified the "core" organoid genes, I could extract unique DEGs for every condition. This would be the main axis by which I could asses inter-protocol differences.
+## EnrichmentMap
+With my initial data upload working, I could start playing around in enrichment map. The question here was whether to use my unique analysis or non-unique exclusion analysis for every protocol. A Quick Look at the non-unique analysis made me realize it was quite taxing on my computer (which was already running Cytoscape and docker) and it was incredibly busy. 
+
+Here is an example of the busy enrichment map 
+<img width="825" alt="Screenshot 2024-04-07 at 12 30 14 AM" src="https://github.com/bcb420-2024/Ahmed_Moselhi/assets/47895966/a66afa86-81ae-4366-ae3b-28baf63897a3">
+
 
 ## Statistics
 I used BH correction throughout the assignment and relied on a stringent cutoff for my DEGs of FDR <0.01. This is because there is a huge set of DEGs between hESCs and organoids and I was getting almost 10,000 DEGs in some cases.
