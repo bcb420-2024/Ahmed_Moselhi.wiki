@@ -56,7 +56,7 @@ Because the automation was throwing a lot of errors. I decided I would try to im
 Because I wasn't initially aware of the difference between GSEA format and fgsea format, and my need to reformat. I ran into a lot of issues, with both my positive and negative files. My best guess is that Cytoscape was expecting fields which it didn't see and threw me an error.
 
 ## rank file
-I also struggled quite a bit making sure I could download all my files in the correct format. I tried ```write.table```,```write.csv``` and even ```save```, to no avail. Until I eventually checked my
+I also struggled quite a bit making sure I could download all my files in the correct format. I was getting a lot of errors saying there was no match between my ranks and gene sets. I tried ```write.table```,```write.csv``` and even ```save```, to no avail. Until I eventually checked my file in text editor and realized there was an automatic quotation added around every gene ID. So I used the ``` test``` parameter on ```write.table```. This resolved the issues and the GUI started working.
 
 This involves comparing all your conditions to baseline to extract the differential expression compared to the control hESCs. Most of those top genes would likely be the same (neurogenesis etc) for all the protocols (and they were). However, by running a subsequent step where I overlapped the DEGs identified the "core" organoid genes, I could extract unique DEGs for every condition. This would be the main axis by which I could asses inter-protocol differences.
 
