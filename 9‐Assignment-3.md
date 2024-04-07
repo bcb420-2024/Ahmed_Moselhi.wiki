@@ -13,17 +13,28 @@ I went back into my assignment 2 and created 4 RDS files for my differential exp
 
 ## Ranking 
 To rank my differential expression files, I used the equation provided in the tutorial as follows:
-``````
+
+``` test```
+
 However, because I had 4 protocols, it would be tedious to repeat lines of code over and over again. So instead, I create a for loop which would create all the ranked files for me, starting with a list of my inputs.
-``````
 
-# Loading Geneset
-Loading my Gene set was straightforward. I used the direct link to the following Bader lab gene set "Human_GOBP_AllPathways_noPFOCR_no_GO_iea_March_01_2024_symbol.gmt"
-and the used ```download.file``` to save it in my assignment folder.
 
-```Error in plot.new() : 
-  could not open file '/home/rstudio/.local/share/rstudio/notebooks/8D7939E4-A2_AhmedMoselhi/1/0FE533E8a1d1046c/chk34mq65tx9b_t/_rs_chunk_plot_001.png'
-```
+```test```
+
+# Non-thresholded GSEA analysis
+I initially hoped to use the GSEA Gui. However, my GSEA 4.3.3 download would crash immediately as it was launching. With no identifiable error, I was a bit lost at what to do. I stumbled, into [this post](https://groups.google.com/g/gsea-help/c/zz0ueYHxIKk) and it seems like there is an ongoing issue with updated Macs. Since there was no information on how to resolve it, I proceeded to evaluate my alternatives, fgsea, or command line GSEA.
+
+Given that I was more familiar with fgsea and R packages, I proceeded with fgsea. Doing so however required two major adjustments.
+
+### Gene names
+I had to make sure that the gene names in my ranked file were not columns but rather attached as names to the scores.
+
+### fgsea output format
+Unfortunately, fgsea does not output identical formats to command line GSEA. I had to use a function provided by professor Isserlin to make sure that my table was in the same format. The function:
+
+```test```
+
+##
 
 As such, I made a decision to exclude from my final submission and chose to output the BCV and dispersion values. The BCV plot can be seen here (Supp. Fig3) 
 
