@@ -11,23 +11,15 @@ The first step was initializing a new rmarkdown file. I made sure to copy the sa
 ## Loading the data
 I went back into my assignment 2 and created 4 RDS files for my differential expression analysis of the 4 protocols vs iPSCs. These were Inhibitor Free (IF), WNT inhibition, Dual inhibition and Triple inhibition. I also made RDS files for my unregulated and down regulated summaries from my thresholded analysis. This would be used for the eventual comparison between the thresholded and non-thresholded analysis.
 
-## Decisions on sample type and timepoints
-My dataset had 2 interesting features. The first is that a small number of samples (4) were collected at day 17. This was meant as a way to show the progression of the organoids as they aged. However, I am not interested in assessing this question and I am instead, more interested in looking at the inter protocol variation. The day 17 timepoints also appeared to cluster close to each other in an MDS plot (Supp. Fig1) and were quite underpowered compared to the other data. This gave me further confidence that including them would overcomplicated my subsequent analysis and so I excluded them.
+## Ranking 
+To rank my differential expression files, I used the equation provided in the tutorial as follows:
+``````
+However, because I had 4 protocols, it would be tedious to repeat lines of code over and over again. So instead, I create a for loop which would create all the ranked files for me, starting with a list of my inputs.
+``````
 
-### Supplementary Figure 1
-![Age](https://github.com/bcb420-2024/Ahmed_Moselhi/assets/47895966/810bccde-6b1f-465d-972d-fff6f4023bbe)
-
-
-Some of the samples (4) had been also collected as pooled organoids, while the remainder (27) had been single organoids. However, further analysis indicated this didn't seem to affect their distribution in the data (Supp.Fig2). So the those data points were treated as identical in further analyses. 
-
-### Supplementary Figure 2
-![Type](https://github.com/bcb420-2024/Ahmed_Moselhi/assets/47895966/cf6d93b7-d178-42ad-9ee8-87d93bb43919)
-
-## Design Matrix
-Making the design matrix was quite a straightforward process. However, I ran into an issue, whereby the dual protocol in my data was referenced. Therefore, it was being assessed as the control which all my data would be compared to. After doing some troubleshooting, I discovered that by converting my protocol labels in my sample info table to factors and then storing them as levels, I could change my reference. I was able to successfully make the hESC control condition my reference.
-
-# Variance and Dispersion 
-The variance and dispersion analyses were fairly straightforward using MDS and BCV plots. Unfortunately, I ran into an issue whereby my rmarkdown would sporadically fail at rendering my BCV plot and disrupt the compilation. 
+# Loading Geneset
+Loading my Gene set was straightforward. I used the direct link to the following Bader lab gene set "Human_GOBP_AllPathways_noPFOCR_no_GO_iea_March_01_2024_symbol.gmt"
+and the used ```download.file``` to save it in my assignment folder.
 
 ```Error in plot.new() : 
   could not open file '/home/rstudio/.local/share/rstudio/notebooks/8D7939E4-A2_AhmedMoselhi/1/0FE533E8a1d1046c/chk34mq65tx9b_t/_rs_chunk_plot_001.png'
