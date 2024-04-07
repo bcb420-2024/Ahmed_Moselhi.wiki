@@ -14,12 +14,32 @@ I went back into my assignment 2 and created 4 RDS files for my differential exp
 ## Ranking 
 To rank my differential expression files, I used the equation provided in the tutorial as follows:
 
-``` test```
+``` Rank <- sign(working_df$logFC) * -log10(working_df$PValue)``
 
 However, because I had 4 protocols, it would be tedious to repeat lines of code over and over again. So instead, I create a for loop which would create all the ranked files for me, starting with a list of my inputs.
 
 
-```test```
+```for (i in names(protocols)) {
+  ## Extract the current data frame
+  working_df <- protocols[[i]]
+  
+  ## Perform the operation
+  rank_df <- data.frame(Name = rownames(working_df), 
+                        Rank = sign(working_df$logFC) * -log10(working_df$PValue))
+  
+  ## Ordering the calculated ranks
+  rank_df <- rank_df[order(rank_df$Rank),]
+  ## Make my ranks into a named vector so I can use it with fgsea
+  rank_stats <- rank_df$Rank
+  names(rank_stats) <- rank_df$Name
+  
+  ## Outputting individual rank and stats object for every protocol
+  assign(paste0(i, "_stats"), rank_stats)
+  assign(paste0(i, "_rank"), rank_df)
+  
+  rm(working_df, rank_df, rank_stats, i)
+
+}```
 
 # Non-thresholded GSEA analysis
 ## Run GSEA
@@ -30,14 +50,41 @@ Given that I was more familiar with R packages, I proceeded with fgsea. In doing
 ### fgsea output format
 Unfortunately, fgsea does not output identical formats to command line GSEA. I had to use a function provided by professor Isserlin to make sure that my table was in the same format. The function:
 
-```test```
+```format_fgsea_results<- function(current_fgsea_results, current_ranks ){
+    #calculate the rank at max
+    #fgsea returns the leading edge.  Just need to extract the highest rank from 
+    ## set to get the rank at max
+     calculated_rank_at_max <- apply(current_fgsea_results,1,FUN=function(x){
+       max(which(names(current_ranks) %in% unlist(x[8])))})
+     #The last column is a comma separated list of genes that are found in the leading edge
+    gsea_results <- cbind(current_fgsea_results$pathway,
+                                     current_fgsea_results$pathway,
+                                     "Details",
+                                     current_fgsea_results$size,
+                                     current_fgsea_results$ES,
+                                     current_fgsea_results$NES,
+                                     current_fgsea_results$pval,
+                                     current_fgsea_results$padj,
+                                     0,
+                                     calculated_rank_at_max,
+                                     apply(current_fgsea_results,1,
+                                           FUN=function(x){paste(unlist(x[8]),collapse=",")}))
+    colnames(gsea_results) <-
+      c("NAME","description","GSdetails","SIZE","ES","NES","pval","padj","FWER","Rank at Max","leading edge genes")
+   return(gsea_results)
+      
+}```
 
 ## Assess GSEA results
 I had to decide on the best way to view my GSEA results. Now given that I had 4 protocols, I believe it made more sense to show data in a tabular format, so I proceeded to make summary tables for my statistics and my GSEA results for every protocol.
 
 However, like assignment 2, I thought it would be interesting to isolate pathways which were unique to every protocol so that I could assess protocol to protocol differences. I used R set operations and common operators to make that exclusion. Example below:
 
-``` test ```
+``` unique_dual_names_pos = setdiff(dual_gsea_pos$NAME,
+                      union(triple_gsea_pos$NAME,
+                            union(IF_gsea_pos$NAME,
+                                  all_gsea_pos$NAME)))
+unique_dual_pos <- dual_gsea_pos[dual_gsea_pos$NAME %in% unique_dual_names_pos, ] ```
 
 ## Compare to thresholded GO
 
@@ -47,7 +94,35 @@ I loaded in my thresholded GO results and made a comparison between the top 15 u
 ## Automation attempt
 This was one of the longest steps, I had a lot of trouble getting Cytoscape to work remotely first. Once it did, I experience several problems with staying connected. The CyrestAPI would occasionally crash meaning I had to restart Cytoscape completely. Once I got past those issues, I began automating the package loading. Unfortunately, since I eventually bailed on the automation, this code got removed. You can see it here:
 
-``` test ```
+``` 
+base <- "http://host.docker.internal:1234/v1"
+cytoscapePing(base.url = base)
+cytoscapeVersionInfo(base)
+
+to_install <- c("clustermaker2","enrichmentmap","autoannotate","wordcloud", "stringapp","aMatReader")
+
+# Function to check if an app is already installed
+is_app_installed <- function(app_name) {
+  # Getting list of installed apps in lowercase
+  installed_apps <- tolower(getInstalledApps(base))
+  # Stripping all other characters from the list names
+  installed_app_names <- gsub("name: ([^,]+).*", "\\1", installed_apps)
+  # Checking if app is in the installed list
+  app_name %in% installed_app_names
+}
+
+# Looping through the list of apps and installing if they arent installed
+for (app in to_install) {
+  # If list isn't installed
+  if (!is_app_installed(app)) {
+    # Install it
+    installApp(app, base)
+    cat(app, "installed successfully.\n")
+    # Otherwise tell me
+  } else {
+    cat(app, "is already installed.\n")
+  }
+}```
 
 ## Cytoscape GUI
 Because the automation was throwing a lot of errors. I decided I would try to implement things through the gui first to get a sense of what I was doing wrong. I downloaded all my files, then using the tutorial mesenchymal vs immunoreactive files, I switched in my files slowly one by one to try and isolate out the files at fault. The gmt file was good and posed no issues.
@@ -56,7 +131,7 @@ Because the automation was throwing a lot of errors. I decided I would try to im
 Because I wasn't initially aware of the difference between GSEA format and fgsea format, and my need to reformat. I ran into a lot of issues, with both my positive and negative files. My best guess is that Cytoscape was expecting fields which it didn't see and threw me an error.
 
 ## Rank file
-I also struggled quite a bit making sure I could download all my files in the correct format. I was getting a lot of errors saying there was no match between my ranks and gene sets. I tried ```write.table```,```write.csv``` and even ```save```, to no avail. Until I eventually checked my file in text editor and realized there was an automatic quotation added around every gene ID. So I used the ``` test``` parameter on ```write.table```. This resolved the issues and the GUI started working.
+I also struggled quite a bit making sure I could download all my files in the correct format. I was getting a lot of errors saying there was no match between my ranks and gene sets. I tried ```write.table```,```write.csv``` and even ```save```, to no avail. Until I eventually checked my file in text editor and realized there was an automatic quotation added around every gene ID. So I used the ``` quote = FALSE``` parameter on ```write.table```. This resolved the issues and the GUI started working.
 
 ## EnrichmentMap
 With my initial data upload working, I could start playing around in enrichment map. The question here was whether to use my unique analysis or non-unique exclusion analysis for every protocol. A Quick Look at the non-unique analysis made me realize it was quite taxing on my computer (which was already running Cytoscape and docker) and it was incredibly busy. 
