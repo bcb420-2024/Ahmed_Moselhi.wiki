@@ -45,7 +45,18 @@ I loaded in my thresholded GO results and made a comparison between the top 15 u
 
 # Cytoscape Visualization
 ## Automation attempt
-This was one of the longest steps, I had a lot of trouble getting Cytoscape to work remotely first. Once it did, I experience several 
+This was one of the longest steps, I had a lot of trouble getting Cytoscape to work remotely first. Once it did, I experience several problems with staying connected. The CyrestAPI would occasionally crash meaning I had to restart Cytoscape completely. Once I got past those issues, I began automating the package loading. Unfortunately, since I eventually bailed on the automation, this code got removed. You can see it here:
+
+``` test ```
+
+## Cytoscape GUI
+Because the automation was throwing a lot of errors. I decided I would try to implement things through the gui first to get a sense of what I was doing wrong. I downloaded all my files, then using the tutorial mesenchymal vs immunoreactive files, I switched in my files slowly one by one to try and isolate out the files at fault. The gmt file was good and posed no issues.
+
+## positive and negative files
+Because I wasn't initially aware of the difference between GSEA format and fgsea format, and my need to reformat. I ran into a lot of issues, with both my positive and negative files. My best guess is that Cytoscape was expecting fields which it didn't see and threw me an error.
+
+## rank file
+I also struggled quite a bit making sure I could download all my files in the correct format. I tried ```write.table```,```write.csv``` and even ```save```, to no avail. Until I eventually checked my
 
 This involves comparing all your conditions to baseline to extract the differential expression compared to the control hESCs. Most of those top genes would likely be the same (neurogenesis etc) for all the protocols (and they were). However, by running a subsequent step where I overlapped the DEGs identified the "core" organoid genes, I could extract unique DEGs for every condition. This would be the main axis by which I could asses inter-protocol differences.
 
