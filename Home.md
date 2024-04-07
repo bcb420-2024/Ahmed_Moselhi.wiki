@@ -13,7 +13,7 @@ Feel free to email me at ahmed.moselhi@mail.utoronto.ca
 6. [g:Profiler Homework](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/6%E2%80%90g:Profiler-Homework)
 7. [Assignment 2](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/7%E2%80%90Assignment-2)
 8. [GSEA Homework](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/8%E2%80%90GSEA-homework)
-9. [Assignment 3](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/8%E2%80%90GSEA-homework)
+9. [Assignment 3](https://github.com/bcb420-2024/Ahmed_Moselhi/wiki/9%E2%80%90Assignment-3)
 
 
 # License
