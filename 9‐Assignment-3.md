@@ -22,6 +22,7 @@ However, because I had 4 protocols, it would be tedious to repeat lines of code 
 ```test```
 
 # Non-thresholded GSEA analysis
+## Run GSEA
 I initially hoped to use the GSEA Gui. However, my GSEA 4.3.3 download would crash immediately as it was launching. With no identifiable error, I was a bit lost at what to do. I stumbled, into [this post](https://groups.google.com/g/gsea-help/c/zz0ueYHxIKk) and it seems like there is an ongoing issue with updated Macs. Since there was no information on how to resolve it, I proceeded to evaluate my alternatives, fgsea, or command line GSEA.
 
 Given that I was more familiar with fgsea and R packages, I proceeded with fgsea. Doing so however required two major adjustments.
@@ -34,7 +35,12 @@ Unfortunately, fgsea does not output identical formats to command line GSEA. I h
 
 ```test```
 
-##
+## Assess GSEA results
+I had to decide on the best way to view my GSEA results. Now given that I had 4 protocols, I believe it made more sense to show data in a tabular format, so I proceeded to make summary tables for my statistics and my GSEA results for every protocol.
+
+However, like assignment 2, I thought it would be interesting to isolate pathways which were unique to every protocol so that I could assess protocol to protocol differences. I used R set operations to
+
+### 
 
 As such, I made a decision to exclude from my final submission and chose to output the BCV and dispersion values. The BCV plot can be seen here (Supp. Fig3) 
 
