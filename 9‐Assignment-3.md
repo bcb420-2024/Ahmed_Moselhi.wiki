@@ -25,10 +25,7 @@ However, because I had 4 protocols, it would be tedious to repeat lines of code 
 ## Run GSEA
 I initially hoped to use the GSEA Gui. However, my GSEA 4.3.3 download would crash immediately as it was launching. With no identifiable error, I was a bit lost at what to do. I stumbled, into [this post](https://groups.google.com/g/gsea-help/c/zz0ueYHxIKk) and it seems like there is an ongoing issue with updated Macs. Since there was no information on how to resolve it, I proceeded to evaluate my alternatives, fgsea, or command line GSEA.
 
-Given that I was more familiar with fgsea and R packages, I proceeded with fgsea. Doing so however required two major adjustments.
-
-### Gene names
-I had to make sure that the gene names in my ranked file were not columns but rather attached as names to the scores.
+Given that I was more familiar with R packages, I proceeded with fgsea. In doing so, I had to make sure that the gene names in my ranked file were not columns but rather attached as names to the scores. I analyzed each protocol separately for gene sets between 15 and 200 terms for 2000 permutations as recommended. I then separated positive and negative Net enrichment scores (NES) for FDR < 0.05. 
 
 ### fgsea output format
 Unfortunately, fgsea does not output identical formats to command line GSEA. I had to use a function provided by professor Isserlin to make sure that my table was in the same format. The function:
@@ -38,14 +35,13 @@ Unfortunately, fgsea does not output identical formats to command line GSEA. I h
 ## Assess GSEA results
 I had to decide on the best way to view my GSEA results. Now given that I had 4 protocols, I believe it made more sense to show data in a tabular format, so I proceeded to make summary tables for my statistics and my GSEA results for every protocol.
 
-However, like assignment 2, I thought it would be interesting to isolate pathways which were unique to every protocol so that I could assess protocol to protocol differences. I used R set operations to
+However, like assignment 2, I thought it would be interesting to isolate pathways which were unique to every protocol so that I could assess protocol to protocol differences. I used R set operations and common operators to make that exclusion. Example below:
 
-### 
+``` test ```
 
-As such, I made a decision to exclude from my final submission and chose to output the BCV and dispersion values. The BCV plot can be seen here (Supp. Fig3) 
+## Compare to thresholded GO
 
-### Supplementary Figure 3
-![BCV](https://github.com/bcb420-2024/Ahmed_Moselhi/assets/47895966/f9581aca-a6d7-4797-ada8-23cf9be3a96e)
+I loaded in my thresholded GO results and made a comparison between the top 15 unique terms for every protocol in thresholded and non-thresholded analysis. Unfortunately, there seemed to be little obvious overlap between the results. In fact, the non-thresholded analysis seemed to give me a lot of genes which I did not expect to see. This is because they were either tied to intracellular processes or linked to a completely different tissue than the brain.
 
 # Differential Expression Analysis
 ## GLM comparison direction
